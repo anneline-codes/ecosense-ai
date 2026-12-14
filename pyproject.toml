@@ -1,0 +1,36 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ecosense-ai"
+version = "0.1.0"
+description = "AI waste-classification and batch-sorting module for EcoSense Rwanda"
+requires-python = ">=3.10"
+dependencies = [
+    "pydantic>=2.6",
+    "numpy>=1.26",
+    "pillow>=10.2",
+]
+
+[project.optional-dependencies]
+vision = [
+    # Install separately once internet is available
+    "ultralytics>=8.2",
+    "opencv-python-headless>=4.9",
+]
+dev = [
+    "pytest>=8.1",
+    "pytest-cov>=5.0",
+]
+eval = [
+    "pycocotools>=2.0.7",
+    "matplotlib>=3.8",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-v"
